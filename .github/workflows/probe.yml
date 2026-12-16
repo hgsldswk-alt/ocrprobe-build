@@ -1,0 +1,9 @@
+name: probe
+on: [push, workflow_dispatch]
+jobs:
+  ocr:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sw_vers && swift ocr.swift photos.json
